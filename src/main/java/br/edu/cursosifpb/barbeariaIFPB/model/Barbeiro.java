@@ -1,16 +1,37 @@
 package br.edu.cursosifpb.barbeariaIFPB.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
+@Schema(
+        name = "Barbeiro",
+        description = "Representa um barbeiro cadastrado na barbearia."
+)
 public class Barbeiro {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(
+            description = "Identificador único do barbeiro.",
+            example = "2",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Long id;
+
+    @Schema(
+            description = "Nome completo do barbeiro.",
+            example = "Carlos Henrique"
+    )
     private String nome;
+
+    @Schema(
+            description = "Idade do barbeiro.",
+            example = "30"
+    )
     private Integer idade;
 
     public Barbeiro(){}

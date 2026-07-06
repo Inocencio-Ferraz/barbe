@@ -4,13 +4,33 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 @Entity
+@Schema(
+        name = "Cliente",
+        description = "Representa um cliente cadastrado na barbearia."
+)
 public class Cliente {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(
+            description = "Identificador único do cliente.",
+            example = "1",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Long id;
+
+    @Schema(
+            description = "Nome completo do cliente.",
+            example = "João da Silva"
+    )
     private String nome;
+
+    @Schema(
+            description = "Idade do cliente.",
+            example = "25"
+    )
     private Integer idade;
 
     public Cliente(){}
@@ -44,4 +64,6 @@ public class Cliente {
     public void setIdade(Integer idade) {
         this.idade = idade;
     }
+    
+    
 }

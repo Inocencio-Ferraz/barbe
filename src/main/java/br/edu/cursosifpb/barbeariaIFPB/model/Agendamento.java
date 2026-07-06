@@ -1,36 +1,80 @@
 package br.edu.cursosifpb.barbeariaIFPB.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
+
 import java.time.LocalTime;
 import java.util.List;
 
 @Entity
 @Table(name = "agendamentos")
+@Schema(
+        name = "Agendamento",
+        description = "Representa um agendamento realizado entre um cliente e um barbeiro."
+)
 public class Agendamento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(
+            description = "Identificador único do agendamento.",
+            example = "1",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Long id;
 
     @ManyToOne
+    @Schema(
+            description = "Cliente que realizou o agendamento."
+    )
     private Cliente cliente;
 
     @ManyToOne
+    @Schema(
+            description = "Barbeiro responsável pelo atendimento."
+    )
     private Barbeiro barbeiro;
 
     @Enumerated(EnumType.STRING)
+    @Schema(
+            description = "Dia da semana em que ocorrerá o atendimento.",
+            example = "SEGUNDA"
+    )
     private DiaSemana diaSemana;
 
+    @Schema(
+            description = "Horário de início do atendimento.",
+            example = "14:00"
+    )
     private LocalTime horaInicio;
 
+    @Schema(
+            description = "Horário de término do atendimento. Calculado automaticamente pelo sistema.",
+            example = "15:10",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private LocalTime horaFim;
 
+    @Schema(
+            description = "Valor total do atendimento. Calculado automaticamente conforme os serviços escolhidos.",
+            example = "55.0",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Double valorTotal;
 
+    @Schema(
+            description = "Duração total do atendimento em minutos. Calculada automaticamente.",
+            example = "70",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Integer duracaoTotal;
 
     @ElementCollection
     @Enumerated(EnumType.STRING)
+    @Schema(
+            description = "Lista de serviços escolhidos para o atendimento.",
+            example = "[\"CORTE\",\"BARBA\",\"SOBRANCELHA\"]"
+    )
     private List<Servicos> servicos;
 
     public Agendamento() {
@@ -123,4 +167,3 @@ public class Agendamento {
         this.servicos = servicos;
     }
 }
-
