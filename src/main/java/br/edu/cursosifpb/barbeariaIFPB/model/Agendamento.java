@@ -3,32 +3,42 @@ package br.edu.cursosifpb.barbeariaIFPB.model;
 import jakarta.persistence.*;
 import java.time.LocalTime;
 import java.util.List;
-
+import io.swagger.v3.oas.annotations.media.Schema;
+@Schema(description = "Representa um agendamento de atendimento")
 @Entity
 @Table(name = "agendamentos")
 public class Agendamento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(description = "Identificador único do agendamento")
     private Long id;
 
+    @Schema(description = "Cliente do agendamento")
     @ManyToOne
     private Cliente cliente;
 
+    @Schema(description = "Barbeiro responsável pelo atendimento")
     @ManyToOne
     private Barbeiro barbeiro;
 
+    @Schema(description = "Dia da semana do atendimento")
     @Enumerated(EnumType.STRING)
     private DiaSemana diaSemana;
 
+    @Schema(description = "Horário inicial do atendimento")
     private LocalTime horaInicio;
 
+    @Schema(description = "Horário final calculado automaticamente")
     private LocalTime horaFim;
 
+    @Schema(description = "Valor total calculado automaticamente")
     private Double valorTotal;
 
+    @Schema(description = "Duração total calculada em minutos")
     private Integer duracaoTotal;
 
+    @Schema(description = "Lista de serviços escolhidos")
     @ElementCollection
     @Enumerated(EnumType.STRING)
     private List<Servicos> servicos;

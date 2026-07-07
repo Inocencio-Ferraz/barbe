@@ -4,13 +4,20 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import io.swagger.v3.oas.annotations.media.Schema;
 
+@Schema(description = "Representa um cliente da barbearia")
 @Entity
 public class Cliente {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(description = "Identificador único do cliente")
     private Long id;
+
+    @Schema(description = "Nome do cliente")
     private String nome;
+
+    @Schema(description = "Idade do cliente")
     private Integer idade;
 
     public Cliente(){}

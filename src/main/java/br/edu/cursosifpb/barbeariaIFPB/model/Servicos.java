@@ -1,5 +1,6 @@
 package br.edu.cursosifpb.barbeariaIFPB.model;
 
+
 public enum Servicos {
     CORTE(10.0, 30),
     PINTURA(40.0, 60),
